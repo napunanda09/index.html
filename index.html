@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মধ্যপ্রাচ্যের রক্তক্ষরা ইতিহাস</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables for Dynamic Themes */
+        :root {
+            /* Default Cream Theme */
+            --bg-color: #FDFBF7; 
+            --text-color: #2C2C2C;
+            --primary-color: #8B1E0F; 
+            --progress-color: #D4AF37; 
+            --line-color: rgba(101, 67, 33, 0.25); /* Brown with increased opacity */
+            --wrapper-bg: #fffcf8;
+            --btn-text-color: #606770;
+            --btn-hover-bg: rgba(0,0,0,0.05);
+            --border-color: rgba(0,0,0,0.1);
+        }
+
+        [data-theme="sepia"] {
+            --bg-color: #f4ecd8;
+            --text-color: #433422;
+            --primary-color: #704214;
+            --wrapper-bg: #faefdb;
+            --line-color: rgba(112, 66, 20, 0.15);
+            --btn-text-color: #5a4634;
+            --border-color: rgba(112, 66, 20, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #E4E6EB;
+            --primary-color: #ff6b6b;
+            --wrapper-bg: #1e1e1e;
+            --line-color: rgba(255, 255, 255, 0.05);
+            --btn-text-color: #B0B3B8;
+            --btn-hover-bg: rgba(255,255,255,0.1);
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        [data-theme="soft-gray"] {
+            --bg-color: #f0f2f5;
+            --text-color: #1c1e21;
+            --primary-color: #1877f2;
+            --wrapper-bg: #ffffff;
+            --line-color: rgba(0, 0, 0, 0.04);
+            --btn-text-color: #606770;
+            --border-color: rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Noto Serif Bengali', serif;
+            line-height: 2;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            
+            /* =========================================
+               SECURITY: Text Selection Disabled
+               ========================================= */
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+
+        /* Allow selection only inside specific input fields if ever needed */
+        input, textarea {
+            -webkit-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .progress-container {
+            width: 100%; height: 4px; background: transparent;
+            position: fixed; top: 0; z-index: 100;
+        }
+        .progress-bar { height: 4px; background: var(--progress-color); width: 0%; transition: width 0.1s ease; }
+
+        .bg-graphics {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, var(--line-color) 20px, var(--line-color) 21px),
+                        repeating-linear-gradient(-45deg, transparent, transparent 40px, var(--line-color) 40px, var(--line-color) 41px);
+            transition: background 0.4s ease;
+        }
+
+        .article-wrapper {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 50px 80px;
+            background: var(--wrapper-bg);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: background 0.4s ease, border 0.4s ease;
+        }
+
+        h1.title { font-size: 2.8rem; text-align: center; margin-bottom: 40px; color: var(--primary-color); font-weight: 700; position: relative; padding-bottom: 20px; }
+        h1.title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 2px; background-color: var(--primary-color); }
+        h2.subtitle { font-size: 1.8rem; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 600; text-align: center; border-bottom: 1px dashed var(--border-color); padding-bottom: 10px; }
+
+        .content p { font-size: 1.25rem; margin-bottom: 25px; text-align: justify; color: inherit; }
+        .content > p:first-of-type::first-letter { float: left; font-size: 5rem; line-height: 0.8; margin-top: 5px; margin-right: 15px; color: var(--primary-color); font-weight: bold; }
+
+        .theme-fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 99; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .theme-options { display: none; background: var(--wrapper-bg); padding: 10px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color); flex-direction: row; gap: 10px; animation: fadeIn 0.3s ease; }
+        .theme-options.show { display: flex; }
+        
+        .theme-btn { width: 35px; height: 35px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.2s; }
+        .theme-btn:hover { transform: scale(1.1); }
+        .theme-btn.active { border-color: var(--primary-color); }
+        
+        .bg-default { background: #FDFBF7; }
+        .bg-sepia { background: #faefdb; }
+        .bg-dark { background: #121212; border: 1px solid #333; }
+        .bg-gray { background: #f0f2f5; }
+
+        .fab-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--wrapper-bg); color: var(--text-color); border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; }
+        .fab-btn:hover { background: var(--primary-color); color: #fff; }
+
+        .interaction-bar { margin-top: 50px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 5px 0; display: flex; justify-content: space-around; position: relative; }
+        
+        .action-btn { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; background: transparent; border: none; padding: 10px; font-size: 1.1rem; color: var(--btn-text-color); cursor: pointer; border-radius: 5px; font-family: inherit; font-weight: 600; transition: background 0.2s ease; }
+        .action-btn:hover { background: var(--btn-hover-bg); }
+        
+        .action-btn i { font-size: 1.3rem; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .action-btn.liked { color: #1877f2; }
+        .action-btn.liked i { animation: pop 0.4s ease; font-
